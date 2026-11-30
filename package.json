@@ -1,0 +1,13 @@
+{
+  "name": "ssudami",
+  "private": true,
+  "version": "0.1.0",
+  "description": "쓰다미 - 데스크탑 펫 & 일상관리",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
