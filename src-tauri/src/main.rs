@@ -69,12 +69,17 @@ fn open_manager(app: &AppHandle) {
         return;
     }
     // 관리 창은 닫으면 완전히 해제되어 메모리를 돌려준다. 필요할 때만 새로 만든다.
-    let _ = WebviewWindowBuilder::new(app, "manager", WebviewUrl::App("manager.html".into()))
-        .title("쓰다미")
-        .inner_size(820.0, 600.0)
-        .min_inner_size(560.0, 440.0)
-        .center()
-        .build();
+    // Windows(WebView2)에서는 동기 명령이나 트레이/메뉴 이벤트 핸들러 안에서 창을 만들면
+    // 교착 상태가 되어 하얀 빈 창만 뜬다. 그래서 별도 스레드에서 만든다.
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let _ = WebviewWindowBuilder::new(&app, "manager", WebviewUrl::App("manager.html".into()))
+            .title("쓰다미")
+            .inner_size(820.0, 600.0)
+            .min_inner_size(560.0, 440.0)
+            .center()
+            .build();
+    });
 }
 
 // ───────────── 명령 (화면 → Rust) ─────────────
@@ -163,7 +168,7 @@ fn pet_poke(state: tauri::State<AppState>) {
 }
 
 #[tauri::command]
-fn show_manager(app: AppHandle) {
+async fn show_manager(app: AppHandle) {
     open_manager(&app);
 }
 
