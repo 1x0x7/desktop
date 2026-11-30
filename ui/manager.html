@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>쓰다미</title>
+  <link rel="stylesheet" href="manager.css" />
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><span id="brandPet" class="brand-pet"></span><b>쓰다미</b></div>
+    <nav id="tabs">
+      <button data-tab="pets" class="on">🧸 보관함</button>
+      <button data-tab="todos">✅ 할 일</button>
+      <button data-tab="time">⏰ 타이머·알람</button>
+      <button data-tab="remind">💧 휴식 알림</button>
+      <button data-tab="settings">⚙️ 설정</button>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- 보관함 -->
+    <section id="tab-pets" class="tab on">
+      <header class="head">
+        <h1>보관함</h1>
+        <button id="newPet" class="btn primary">+ 새 펫 만들기</button>
+      </header>
+      <p class="muted">펫을 골라 <b>산책 보내기</b>를 누르면 바탕화면을 돌아다녀요. 펫을 한 번 클릭하면 할 일을 알려주고, 두 번 클릭하면 이 창이 열려요.</p>
+      <div class="pets-layout">
+        <div id="petGrid" class="pet-grid"></div>
+        <div id="editor" class="card editor" hidden>
+          <div id="preview" class="preview"></div>
+          <label class="field">이름 <input id="petName" maxlength="12" /></label>
+          <div class="field">모양 <div id="optShape" class="chips"></div></div>
+          <div class="field">몸 색 <div id="optColor" class="swatches"></div></div>
+          <div class="field">볼 색 <div id="optAccent" class="swatches"></div></div>
+          <div class="field">눈 <div id="optEyes" class="chips"></div></div>
+          <div class="field">꾸미기 <div id="optAcc" class="chips"></div></div>
+          <div class="row">
+            <button id="savePet" class="btn primary">저장</button>
+            <button id="walkPet" class="btn">산책 보내기</button>
+            <button id="delPet" class="btn danger">삭제</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 할 일 -->
+    <section id="tab-todos" class="tab">
+      <header class="head"><h1>할 일</h1></header>
+      <div id="todoSummary" class="summary"></div>
+      <form id="todoForm" class="row add">
+        <input id="todoText" placeholder="할 일을 입력하세요" maxlength="80" required />
+        <input id="todoDue" type="date" title="마감일 (선택)" />
+        <button class="btn primary">추가</button>
+      </form>
+      <div id="todoList"></div>
+    </section>
+
+    <!-- 타이머·알람 -->
+    <section id="tab-time" class="tab">
+      <header class="head"><h1>타이머</h1></header>
+      <div class="card">
+        <div id="timerRun" hidden>
+          <div id="timerLabel" class="muted"></div>
+          <div id="timerLeft" class="big-time">00:00</div>
+          <button id="timerCancel" class="btn danger">취소</button>
+        </div>
+        <div id="timerSet">
+          <div class="chips" id="timerPresets">
+            <button class="chip" data-min="5">5분</button>
+            <button class="chip" data-min="10">10분</button>
+            <button class="chip" data-min="25">25분</button>
+            <button class="chip" data-min="50">50분</button>
+          </div>
+          <form id="timerForm" class="row add">
+            <input id="timerMin" type="number" min="1" max="1440" value="15" aria-label="분" />
+            <span class="muted">분</span>
+            <input id="timerName" placeholder="이름 (선택)" maxlength="30" />
+            <button class="btn primary">시작</button>
+          </form>
+        </div>
+      </div>
+
+      <header class="head"><h1>알람</h1></header>
+      <form id="alarmForm" class="row add">
+        <input id="alarmTime" type="time" required />
+        <input id="alarmLabel" placeholder="알람 이름 (선택)" maxlength="30" />
+        <button class="btn primary">추가</button>
+      </form>
+      <p class="muted">정한 시각에 한 번 울려요. 다시 켜면 다음 같은 시각에 울려요.</p>
+      <div id="alarmList"></div>
+    </section>
+
+    <!-- 휴식 알림 -->
+    <section id="tab-remind" class="tab">
+      <header class="head"><h1>휴식 알림</h1></header>
+      <p class="muted">켜 두면 정해진 간격마다 펫이 말풍선으로 알려줘요.</p>
+      <div id="remindList"></div>
+    </section>
+
+    <!-- 설정 -->
+    <section id="tab-settings" class="tab">
+      <header class="head"><h1>설정</h1></header>
+      <div class="card settings">
+        <label class="set">펫 보이기 <input id="setVisible" type="checkbox" class="switch" /></label>
+        <label class="set">걷는 속도 <input id="setSpeed" type="range" min="20" max="200" step="10" /></label>
+        <label class="set">펫 크기 <input id="setScale" type="range" min="0.6" max="1.8" step="0.1" /></label>
+        <label class="set">윈도우 알림도 함께 띄우기 <input id="setNotify" type="checkbox" class="switch" /></label>
+        <label class="set">매일 할 일 요약 시각
+          <select id="setSummary"></select>
+        </label>
+        <label class="set">컴퓨터 켤 때 자동 실행 <input id="setAuto" type="checkbox" class="switch" /></label>
+      </div>
+      <p class="muted">창을 닫아도 쓰다미는 작업 표시줄 트레이에서 계속 실행돼요. 완전히 끄려면 트레이 아이콘을 오른쪽 클릭해 <b>종료</b>를 누르세요.</p>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="petsvg.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>
